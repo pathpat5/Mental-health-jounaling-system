@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindJournal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url('./images/image.jpg'); 
+    background-size: cover; /* Makes sure the image covers the whole screen */
+    background-position: center center; /* Centers the image */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+        min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <button class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-content" role="main">
+            <div class="welcome-section">
+                <h1>Welcome to your Journal</h1>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Write</h3>
+                    <p>Express yourself through journaling</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analyze</h3>
+                    <p>Gain insights from your journaling</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Reflect</h3>
+                    <p>reflect your mental status</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Grow</h3>
+                    <p>Track your mental growth</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="journal.html" class="primary-btn">Start Journaling</a>
+                <a href="insights.html" class="secondary-btn">View Insights</a>
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+    <script src="utils.js"></script>
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Logout</h3>
+            <p>Are you sure you want to logout?</p>
+            <div class="modal-actions">
+                <button id="cancel-logout" class="secondary-btn">Cancel</button>
+                <button id="confirm-logout" class="primary-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

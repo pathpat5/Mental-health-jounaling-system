@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindJournal - Insights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <link rel="icon" type="image/png" href="/frontend/images/logo.png">
+</head>
+<body class="insights-body">
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <a href="dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1>Insights</h1>
+            </div>
+            <div class="user-info">
+                <span id="user-name"></span>
+                
+            </div>
+        </div>
+    </nav>
+
+    <div class="insights-container">
+        <!-- Time Range Filter -->
+        <div class="insights-header">
+            <div class="time-filter">
+                <button class="time-btn active" data-range="week">Week</button>
+                <button class="time-btn" data-range="month">Month</button>
+                <button class="time-btn" data-range="year">Year</button>
+                <button class="time-btn" data-range="all">All Time</button>
+            </div>
+            <button id="export-btn" class="export-btn">
+                <i class="fas fa-download"></i> Export Data
+            </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <i class="fas fa-pen"></i>
+                <h3>Total Entries</h3>
+                <p id="total-entries">0</p>
+                <span class="trend positive">+5% from last period</span>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Current Streak</h3>
+                <p id="current-streak">0 days</p>
+                <span>Longest: <span id="longest-streak">0</span> days</span>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-smile"></i>
+                <h3>Average Mood</h3>
+                <p id="average-mood">😊</p>
+                <span class="trend positive">Improving</span>
+            </div>
+            <div class="summary-card">
+                <i class="fas fa-clock"></i>
+                <h3>Best Writing Time</h3>
+                <p id="best-time">Evening</p>
+                <span>Based on entry frequency</span>
+            </div>
+        </div>
+
+        <!-- Main Charts Section -->
+        <div class="charts-grid">
+            <!-- Mood Trend Chart -->
+            <div class="chart-card large">
+                <h3>Mood Trends</h3>
+                <div class="chart-container">
+                    <canvas id="moodTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Emotion Distribution -->
+            <div class="chart-card">
+                <h3>Emotion Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="emotionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Writing Patterns -->
+            <div class="chart-card">
+                <h3>Writing Patterns</h3>
+                <div class="chart-container">
+                    <canvas id="writingPatternChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Insights Section -->
+        <div class="insights-grid">
+            <!-- Common Themes -->
+            <div class="insight-card">
+                <h3>Common Themes</h3>
+                <div class="themes-cloud" id="themes-cloud">
+                    <!-- Themes will be populated here -->
+                </div>
+            </div>
+
+            <!-- Emotional Triggers -->
+            <div class="insight-card">
+                <h3>Emotional Triggers</h3>
+                <div class="triggers-list" id="triggers-list">
+                    <!-- Triggers will be populated here -->
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="insight-card full-width">
+                <h3>Personalized Recommendations</h3>
+                <div class="recommendations-grid" id="recommendations-grid">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Export Journal Data</h3>
+            <p>Choose the data you'd like to export:</p>
+            <div class="export-options">
+                <label>
+                    <input type="checkbox" checked> Journal Entries
+                </label>
+                <label>
+                    <input type="checkbox" checked> Mood Analysis
+                </label>
+                <label>
+                    <input type="checkbox" checked> Insights Report
+                </label>
+            </div>
+            <div class="export-format">
+                <p>Format:</p>
+                <select id="export-format">
+                    <option value="pdf">PDF Report</option>
+                    <option value="csv">CSV (Excel)</option>
+                    <option value="json">JSON</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-btn" id="cancel-export">Cancel</button>
+                <button class="primary-btn" id="confirm-export">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="insights.js"></script>
+    <script src="utils.js"></script>
+</body>
+</html>
